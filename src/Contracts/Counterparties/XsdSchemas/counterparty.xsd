@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema 
+        xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+        targetNamespace="test.counterparty" 
+        xmlns:tns="test.counterparty"
+        elementFormDefault="qualified">
+    
+    <xs:complexType name="CounterpartyType">
+        <xs:sequence>
+            <xs:element name="name" type="xs:string">
+                <xs:annotation>
+                    <xs:documentation>Наименование</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            
+            <xs:element name="inn" type="tns:InnType">
+                <xs:annotation>
+                    <xs:documentation>ИНН</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            
+            <xs:element name="registrationDate" type="xs:date">
+                <xs:annotation>
+                    <xs:documentation>Дата регистрации</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            
+            <xs:element name="licenseInformation" type="tns:LicenseType" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>Сведения о лицензиях</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+    
+    <xs:simpleType name="InnType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{10}|[0-9]{12}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    
+    <xs:complexType name="LicenseType">
+        <xs:sequence>
+            <xs:element name="series" type="xs:integer">
+                <xs:annotation>
+                    <xs:documentation>Серия лицензии</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            
+            <xs:element name="dateLicense" type="xs:date">
+                <xs:annotation>
+                    <xs:documentation>Дата лицензии</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            
+            <xs:element name="name" type="xs:string">
+                <xs:annotation>
+                    <xs:documentation>Наименование</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            
+            <xs:element name="dateStart" type="xs:date">
+                <xs:annotation>
+                    <xs:documentation>Дата начала действия лицензии</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            
+            <xs:element name="dateEnd" type="xs:date">
+                <xs:annotation>
+                    <xs:documentation>Дата окончания действия лицензии</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+    
+    <xs:element name="Counterparty" type="tns:CounterpartyType"/>
+</xs:schema>

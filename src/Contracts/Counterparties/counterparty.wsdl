@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions name="CounterpartyService"
+                  targetNamespace="test.counterparty.wsdl"
+                  xmlns:tns="test.counterparty.wsdl"
+                  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:cnt="test.counterparty">
+    <!--подключение xsd, типы данных-->
+    <wsdl:types>
+        <xs:schema>
+            <xs:import namespace="test.counterparty" schemaLocation="XsdSchemas/counterparty.xsd"/>
+        </xs:schema>
+    </wsdl:types>
+    
+    <!--описание данных, используемых веб-сервисом-->
+    <wsdl:message name="ReceiveCounterpartyRequest">
+        <wsdl:part name="request" element="cnt:Counterparty"/>
+    </wsdl:message>
+
+    <!--интерфейс сервиса, список операций, которые может выполнять сервис-->
+    <wsdl:portType name="CounterpartyPortType">
+        <wsdl:operation name="ReceiveCounterparty">
+            <wsdl:input message="tns:ReceiveCounterpartyRequest"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <!--определение способа доставки сообщений-->
+    <wsdl:binding name="CounterpartyBinding" type="tns:CounterpartyPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        
+        <wsdl:operation name="ReceiveCounterparty">
+            <soap:operation soapAction="test.counterparty.ReceiveCounterparty"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <!--реальный эндпоинт, по которому доступен сервис-->
+    <wsdl:service name="CounterpartyService">
+        <wsdl:port name="CounterpartyPort" binding="tns:CounterpartyBinding">
+            <soap:address location="http://localhost:5000/CounterpartyService.asmx"/>
+        </wsdl:port>
+    </wsdl:service>
+    
+</wsdl:definitions>
+
+<!--
+dotnet-svcutil src/ConconversionService/Contracts/counterparty.wsdl -sync -outputDir src/ConconversionService/Generated
+-->
