@@ -15,13 +15,18 @@
     
     <!--описание данных, используемых веб-сервисом-->
     <wsdl:message name="ReceiveCounterpartyRequest">
-        <wsdl:part name="request" element="cnt:Counterparty"/>
+        <wsdl:part name="request" element="cnt:CounterpartyRequest"/>
+    </wsdl:message>
+
+    <wsdl:message name="ReceiveCounterpartyResponse">
+        <wsdl:part name="response" element="cnt:CounterpartyResponse"/>
     </wsdl:message>
 
     <!--интерфейс сервиса, список операций, которые может выполнять сервис-->
     <wsdl:portType name="CounterpartyPortType">
         <wsdl:operation name="ReceiveCounterparty">
             <wsdl:input message="tns:ReceiveCounterpartyRequest"/>
+            <wsdl:output message="tns:ReceiveCounterpartyResponse"/>
         </wsdl:operation>
     </wsdl:portType>
 
@@ -31,21 +36,28 @@
         
         <wsdl:operation name="ReceiveCounterparty">
             <soap:operation soapAction="test.counterparty.ReceiveCounterparty"/>
+            
             <wsdl:input>
                 <soap:body use="literal"/>
             </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
         </wsdl:operation>
     </wsdl:binding>
 
     <!--реальный эндпоинт, по которому доступен сервис-->
     <wsdl:service name="CounterpartyService">
         <wsdl:port name="CounterpartyPort" binding="tns:CounterpartyBinding">
-            <soap:address location="http://localhost:5000/CounterpartyService.asmx"/>
+            <soap:address location="http://localhost:5055/CounterpartyService.asmx"/>
         </wsdl:port>
     </wsdl:service>
     
 </wsdl:definitions>
 
 <!--
-dotnet-svcutil src/ConconversionService/Contracts/counterparty.wsdl -sync -outputDir src/ConconversionService/Generated
+dotnet-svcutil src/Contracts/Counterparties/counterparty.wsdl \
+-sync \
+-outputDir src/Contracts/Counterparties/Generated \
+-namespace "*,CounterpartyService.Generated"
 -->

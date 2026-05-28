@@ -1,23 +1,22 @@
 using CounterpartyService;
+using CounterpartyService.Options;
+using Microsoft.Extensions.Options;
 using SoapCore;
 
-var builder =  WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCounterpartyService(builder.Configuration);
 builder.Services.AddSoapCore();
-
-builder.Services.AddServices();
 
 var app = builder.Build();
 app.UseRouting();
-
 app.UseEndpoints(endpoints =>
 {
-    _ = endpoints.UseSoapEndpoint<CounterpartyPortType>(opt =>
+    endpoints.UseSoapEndpoint<ICounterpartySoapService>(options =>
     {
-        opt.Path = "/CounterpartyService.asmx";
-        opt.SoapSerializer = SoapSerializer.XmlSerializer;
+        options.Path = app.Services.GetRequiredService<IOptions<SoapEndpointOptions>>().Value.CounterpartyService;
+        options.SoapSerializer = SoapSerializer.XmlSerializer;
     });
 });
 
-app.Run();
-
+app.Run(app.Services.GetRequiredService<IOptions<ServerOptions>>().Value.BaseUrl);

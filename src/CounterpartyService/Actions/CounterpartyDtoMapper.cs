@@ -1,6 +1,7 @@
+using CounterpartyService.Generated;
 using Models.Counterparties;
 
-namespace CounterpartyService;
+namespace CounterpartyService.Actions;
 
 public static class CounterpartyDtoMapper
 {
@@ -10,7 +11,9 @@ public static class CounterpartyDtoMapper
         
         mdmObjectValue.AddStringValue("Наименование", counterparty.name);
         mdmObjectValue.AddStringValue("ИНН", counterparty.inn);
-        mdmObjectValue.AddDateValue("Дата регистрации", DateOnly.FromDateTime(counterparty.registrationDate));
+        mdmObjectValue.AddDateValue(
+            "Дата регистрации",
+            counterparty.registrationDateSpecified ? counterparty.registrationDate : null);
 
         var licenses = counterparty.licenseInformation?
             .Select(l => l.MapLicense())
@@ -24,11 +27,19 @@ public static class CounterpartyDtoMapper
     {
         var mdmObjectValue = new MdmObjectValue();
         
-        mdmObjectValue.AddStringValue("Серия", license.series);
-        mdmObjectValue.AddDateValue("Дата лицензии", DateOnly.FromDateTime(license.dateLicense));
+        mdmObjectValue.AddStringValue(
+            "Серия",
+            license.seriesSpecified ? license.series.ToString() : null);
+        mdmObjectValue.AddDateValue(
+            "Дата лицензии",
+            license.dateLicenseSpecified ? license.dateLicense : null);
         mdmObjectValue.AddStringValue("Наименование", license.name);
-        mdmObjectValue.AddDateValue("Дата начала действия", DateOnly.FromDateTime(license.dateStart));
-        mdmObjectValue.AddDateValue("Дата окончания действия", DateOnly.FromDateTime(license.dateEnd));
+        mdmObjectValue.AddDateValue(
+            "Дата начала действия",
+            license.dateStartSpecified ? license.dateStart : null);
+        mdmObjectValue.AddDateValue(
+            "Дата окончания действия", 
+            license.dateEndSpecified ? license.dateEnd : null);
         
         return mdmObjectValue;
     }

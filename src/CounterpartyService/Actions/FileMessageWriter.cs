@@ -1,12 +1,20 @@
-namespace CounterpartyService;
+namespace CounterpartyService.Actions;
 
-public class FileMessageWriter
+public class FileMessageWriter : IFileMessageWriter
 {
-    public async Task WriteAsync(string value)
+    private readonly string _directoryPath = Path.Combine(Directory.GetCurrentDirectory(), "Files");
+    
+    public async Task<string> WriteAsync(string value)
     {
-        var path = $"counterparty-json-{DateTime.UtcNow:yyyyMMdd-HHmmss}.txt";
+        if (!Directory.Exists(_directoryPath))
+            Directory.CreateDirectory(_directoryPath);
+        
+        var path = Path.Combine(
+            _directoryPath, 
+            $"counterparty-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.json");
         
         await using var sw = new StreamWriter(path, false);
         await sw.WriteAsync(value);
+        return path;
     }
 }

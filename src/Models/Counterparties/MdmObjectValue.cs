@@ -6,7 +6,7 @@ public class MdmObjectValue
 
     public void AddStringValue(string name, string? value)
     {
-        if (string.IsNullOrWhiteSpace(name))
+        if (string.IsNullOrWhiteSpace(name) || value == null)
             return;
         
         Values.Add(new MdmValue
@@ -16,12 +16,15 @@ public class MdmObjectValue
         });
     }
 
-    public void AddDateValue(string name, DateOnly value)
+    public void AddDateValue(string name, DateTime? value)
     {
+        if (string.IsNullOrWhiteSpace(name) || value == null)
+            return;
+        
         Values.Add(new MdmValue
         {
             Name = name,
-            DateValue = value
+            DateValue = DateOnly.FromDateTime(value.Value),
         });
     }
 

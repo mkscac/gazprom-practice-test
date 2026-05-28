@@ -3,7 +3,10 @@
   "version": "8.0.0",
   "options": {
     "inputs": [
-      "../Contracts/counterparty.wsdl"
+      "../counterparty.wsdl"
+    ],
+    "namespaceMappings": [
+      "*, CounterpartyService.Generated"
     ],
     "outputFile": "Reference.cs",
     "sync": true,

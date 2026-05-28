@@ -19,7 +19,7 @@
                 </xs:annotation>
             </xs:element>
             
-            <xs:element name="registrationDate" type="xs:date">
+            <xs:element name="registrationDate" type="xs:date" minOccurs="0">
                 <xs:annotation>
                     <xs:documentation>Дата регистрации</xs:documentation>
                 </xs:annotation>
@@ -34,6 +34,14 @@
     </xs:complexType>
     
     
+    <xs:complexType name="CounterpartyResponseType">
+        <xs:sequence>
+            <xs:element name="success" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    
     <xs:simpleType name="InnType">
         <xs:restriction base="xs:string">
             <xs:pattern value="[0-9]{10}|[0-9]{12}"/>
@@ -43,13 +51,13 @@
     
     <xs:complexType name="LicenseType">
         <xs:sequence>
-            <xs:element name="series" type="xs:integer">
+            <xs:element name="series" type="xs:long" minOccurs="0">
                 <xs:annotation>
                     <xs:documentation>Серия лицензии</xs:documentation>
                 </xs:annotation>
             </xs:element>
             
-            <xs:element name="dateLicense" type="xs:date">
+            <xs:element name="dateLicense" type="xs:date" minOccurs="0">
                 <xs:annotation>
                     <xs:documentation>Дата лицензии</xs:documentation>
                 </xs:annotation>
@@ -61,13 +69,13 @@
                 </xs:annotation>
             </xs:element>
             
-            <xs:element name="dateStart" type="xs:date">
+            <xs:element name="dateStart" type="xs:date" minOccurs="0">
                 <xs:annotation>
                     <xs:documentation>Дата начала действия лицензии</xs:documentation>
                 </xs:annotation>
             </xs:element>
             
-            <xs:element name="dateEnd" type="xs:date">
+            <xs:element name="dateEnd" type="xs:date" minOccurs="0">
                 <xs:annotation>
                     <xs:documentation>Дата окончания действия лицензии</xs:documentation>
                 </xs:annotation>
@@ -76,5 +84,6 @@
     </xs:complexType>
     
     
-    <xs:element name="Counterparty" type="tns:CounterpartyType"/>
+    <xs:element name="CounterpartyRequest" type="tns:CounterpartyType"/>
+    <xs:element name="CounterpartyResponse" type="tns:CounterpartyResponseType"/>
 </xs:schema>
